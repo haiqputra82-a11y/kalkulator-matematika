@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Deret Geometri</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h3>Kalkulator Deret Geometri</h3>
+
+    <div class="welcome" aria-live="polite">
+      <div class="welcome__badge">Hi 👋</div>
+      <div class="welcome__text">Selamat datang di kalkulator <b>Zafri</b>!</div>
+    </div>
+
+    <div class="display" aria-live="polite">
+      <div class="display__title">Hasil</div>
+      <div class="display__value" id="output">—</div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-row calc-row--span2">
+        <div class="field">
+          <div class="field__label">a</div>
+          <input type="number" id="a" placeholder="Suku pertama (a)">
+        </div>
+        <div class="field">
+          <div class="field__label">r</div>
+          <input type="number" id="r" placeholder="Rasio (r)">
+        </div>
+      </div>
+
+      <div class="calc-row">
+        <div class="field">
+          <div class="field__label">n</div>
+          <input type="number" id="n" placeholder="n (>= 1)" min="1">
+        </div>
+
+        <div class="field">
+          <div class="field__label">Rumus</div>
+
+          <!-- TikTok-like option slider (scroll pilih) -->
+          <div class="option-slider" id="rumusSlider" role="listbox" aria-label="Pilih rumus">
+            <div class="option-slider__track" id="rumusTrack">
+              <button type="button" class="option option--active" data-value="Sn" aria-selected="true">
+                <span class="option__main">Jumlah n suku</span>
+                <span class="option__sub">Sₙ</span>
+              </button>
+              <button type="button" class="option" data-value="Sinf" aria-selected="false">
+                <span class="option__main">Jumlah tak hingga</span>
+                <span class="option__sub">S∞</span>
+              </button>
+              <button type="button" class="option" data-value="Un" aria-selected="false">
+                <span class="option__main">Suku ke-n</span>
+                <span class="option__sub">Uₙ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- fallback: hidden select state (biar script.js gampang) -->
+          <select id="rumus" class="sr-only" tabindex="-1" aria-hidden="true">
+            <option value="Sn" selected>Jumlah n suku (Sₙ)</option>
+            <option value="Sinf">Jumlah tak hingga (S∞)</option>
+            <option value="Un">Suku ke-n (Uₙ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-row calc-row--actions">
+        <button class="btn btn--ghost" type="button" onclick="resetUI()">Reset</button>
+        <button class="btn btn--primary" type="button" onclick="hitung()">Hitung</button>
+      </div>
+
+      <div class="hint">
+        Tip: Untuk rumus Sₙ, jika r=1 maka Sₙ = a·n.
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
